@@ -1,0 +1,660 @@
+
+/* =================================
+   HOTEL K FORTUNE - COMPLETE DESIGN
+   LIGHT YELLOW LUXURY THEME
+================================= */
+
+:root {
+  --hotel-brown: #5A2E1B;
+  --hotel-gold: #D4AF37;
+  --hotel-cream: #FFF4CC;
+  --hotel-background: #FFF9E8;
+}
+
+/* GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--hotel-background);
+  color: #30231d;
+  font-family: Arial, sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    filter 0.45s ease;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.site-header {
+  height: 90px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--hotel-cream);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand img,
+.brand img.hotel-main-logo {
+  width: 185px;
+  height: 125px;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--hotel-brown);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--hotel-gold);
+}
+
+.admin-link {
+  padding: 11px 19px;
+  background: var(--hotel-brown);
+  color: white !important;
+  border-radius: 4px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding: 55px 7%;
+  background: var(--hotel-cream);
+}
+
+.hero-content {
+  max-width: 540px;
+}
+
+.hero-content > span {
+  color: var(--hotel-gold);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.hero-content h1 {
+  color: var(--hotel-brown);
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #66574f;
+}
+
+.hero-image {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* HOTEL EXTERIOR IMAGE */
+
+img.hero-image.hotel-exterior-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center top;
+  align-self: start;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+}
+
+img.hero-image.hotel-exterior-image:hover {
+  transform: scale(1.025) translateY(-5px);
+  box-shadow: 0 18px 35px rgba(90,46,27,0.25);
+}
+
+/* =================================
+   SECTION LAYOUT
+================================= */
+
+.section {
+  padding: 80px 7%;
+  background: var(--hotel-background);
+}
+
+.section-title {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.section-title span {
+  color: var(--hotel-gold);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.section-title h2 {
+  color: var(--hotel-brown);
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 12px 0;
+}
+
+.section-title p {
+  color: #76665e;
+  line-height: 1.7;
+}
+
+/* =================================
+   ROOM AND BANQUET CARDS
+================================= */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.service-card {
+  background: #FFFCF3;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(0,0,0,0.09);
+  border: 1px solid #eee5dc;
+  min-width: 0;
+}
+
+.service-card > img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.service-card > img:hover {
+  transform: scale(1.06);
+  filter: brightness(1.04);
+}
+
+.service-card-content {
+  padding: 23px;
+}
+
+.service-card-content h3 {
+  color: var(--hotel-brown);
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.service-card-content p {
+  color: #74645c;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.service-card details {
+  margin-top: 20px;
+  border-top: 1px solid #eee5dc;
+  padding-top: 15px;
+}
+
+.service-card summary {
+  color: var(--hotel-brown);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =================================
+   ABOUT AND FEATURE SECTIONS
+================================= */
+
+.about-grid,
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.about-grid > img,
+.feature-grid > img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.about-grid h3,
+.feature-grid h3 {
+  font-family: Georgia, serif;
+  color: var(--hotel-brown);
+  font-size: 29px;
+}
+
+.about-grid p,
+.feature-grid p {
+  color: #6f625b;
+  line-height: 1.8;
+}
+
+/* Full exterior image */
+
+.about-grid > img.hotel-exterior-image,
+.feature-grid > img.hotel-exterior-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center top;
+  align-self: start;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+}
+
+.about-grid > img.hotel-exterior-image:hover,
+.feature-grid > img.hotel-exterior-image:hover {
+  transform: scale(1.025) translateY(-5px);
+  box-shadow: 0 18px 35px rgba(90,46,27,0.25);
+}
+
+.viva-logo {
+  width: 150px;
+  height: 120px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* =================================
+   RESTAURANT AND PDR
+================================= */
+
+.restaurant-section {
+  background: var(--hotel-cream);
+}
+
+.restaurant-section .feature-grid,
+#pdr .feature-grid {
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* =================================
+   BOOKING FORMS
+================================= */
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inquiry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--hotel-brown);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dfd5cc;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+}
+
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+  outline: 2px solid var(--hotel-gold);
+  border-color: var(--hotel-gold);
+}
+
+.inquiry-form textarea {
+  resize: vertical;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-gold {
+  background: var(--hotel-gold);
+  color: #27180e;
+}
+
+.button-gold:hover {
+  background: #bd9829;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #18834a;
+  font-size: 14px;
+}
+
+.form-disclaimer {
+  color: #81756d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =================================
+   GALLERY
+================================= */
+
+.hotel-gallery {
+  background: var(--hotel-cream);
+  text-align: center;
+}
+
+.hotel-gallery > img {
+  width: 100%;
+  max-width: 1050px;
+  height: 420px;
+  object-fit: cover;
+  margin: auto;
+  border-radius: 8px;
+}
+
+/* =================================
+   CONTACT
+================================= */
+
+.contact-section {
+  text-align: center;
+  background: var(--hotel-background);
+}
+
+.contact-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 35px 0;
+}
+
+.contact-grid p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hotel-brown);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.site-footer {
+  padding: 45px 7%;
+  background: var(--hotel-brown);
+  color: white;
+  text-align: center;
+}
+
+.site-footer img {
+  width: 170px;
+  height: 75px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+}
+
+/* =================================
+   ALL IMAGES - HOVER ANIMATION
+================================= */
+
+img:hover {
+  transform: scale(1.035);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 28px rgba(90,46,27,0.20);
+}
+
+/* Keep logos stationary */
+
+.brand img:hover,
+.site-footer img:hover,
+.viva-logo:hover {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .brand img,
+  .brand img.hotel-main-logo {
+    width: 230px;
+    height: 90px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    gap: 25px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+
+  .site-header {
+    min-height: 75px;
+    padding: 10px 5%;
+  }
+
+  .brand img,
+  .brand img.hotel-main-logo {
+    width: 210px;
+    height: 75px;
+  }
+
+  .menu-toggle {
+    display: block;
+    border: none;
+    background: transparent;
+    color: var(--hotel-brown);
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: var(--hotel-cream);
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 5%;
+  }
+
+  .hero-image {
+    height: 260px;
+  }
+
+  img.hero-image.hotel-exterior-image {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .section {
+    padding: 55px 5%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card > img {
+    height: 230px;
+  }
+
+  .about-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .about-grid > img,
+  .feature-grid > img {
+    height: 260px;
+  }
+
+  .about-grid > img.hotel-exterior-image,
+  .feature-grid > img.hotel-exterior-image {
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-gallery > img {
+    height: 250px;
+  }
+
+  .contact-grid {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Disable hover movement on touch devices */
+
+  img:hover {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  img {
+    transition: none;
+  }
+
+  img:hover {
+    transform: none;
+  }
+}
